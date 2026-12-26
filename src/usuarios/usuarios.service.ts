@@ -68,7 +68,7 @@ export class UsuariosService {
     usuario = new Usuario();
     Object.assign(usuario, createUsuarioDto);
 
-    // Asignamos la clave generada (¡Recuerda hashearla después si usas bcrypt!)
+    // El hook @BeforeInsert de Usuario aplica bcrypt al guardar.
     usuario.clave = passwordFinal;
 
     return this.usuariosRepository.save(usuario);
